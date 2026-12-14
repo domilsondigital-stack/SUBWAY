@@ -1230,7 +1230,6 @@ function init(){
   // mesma URL, e o navegador reaproveita o que já foi baixado aqui.
   // Game loaded smoothly on demand without blocking initial paint
 
-  $('btn-start').addEventListener('click',function(){goTo('register'); setTimeout(loadGame, 600);});
 
   $('btn-cadastrar').addEventListener('click',function(){
     var name = $('input-name').value.trim();
@@ -1334,6 +1333,22 @@ function init(){
 }
 
 document.addEventListener('DOMContentLoaded',function(){
+
+  // BOTÃO COMEÇAR A FATURAR
+  var btnStart = document.getElementById('btn-start');
+
+  if (btnStart) {
+    btnStart.addEventListener('click', function(e) {
+      e.preventDefault();
+      goTo('register');
+
+      setTimeout(function() {
+        loadGame();
+      }, 600);
+    });
+  }
+
+  init();
   init();
   var gameIfr = $('game-iframe');
   if (gameIfr) {
