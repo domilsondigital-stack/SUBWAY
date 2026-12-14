@@ -916,16 +916,6 @@ body.game-mode .game-frame{
   ></div>
 </vturb-smartplayer>
 
-<script type="text/javascript">
-  var s = document.createElement("script");
-
-  s.src = "https://scripts.converteai.net/9a7baad9-1f43-4aba-8a14-3d6eaa160089/players/6b1f58503c10e856f8e424e3/v4/player.js";
-
-  s.async = true;
-
-  document.head.appendChild(s);
-</script>
-
 <button
     id="vsl-play-button"
     type="button"
@@ -1026,7 +1016,24 @@ window.addEventListener('message', function(event){
     }
   }
 });
+/* ===== CARREGAMENTO SOB DEMANDA DO VÍDEO VTURB ===== */
 
+var vturbLoaded = false;
+
+function loadVturbPlayer() {
+  if (vturbLoaded) return;
+
+  vturbLoaded = true;
+
+  var script = document.createElement('script');
+
+  script.src = 'https://scripts.converteai.net/9a7baad9-1f43-4aba-8a14-3d6eaa160089/players/6b1f58503c10e856f8e424e3/v4/player.js';
+
+  script.async = true;
+
+  document.head.appendChild(script);
+}
+  
 function goTo(stepId){
   state.step = stepId;
   saveState();
@@ -1066,9 +1073,12 @@ function goTo(stepId){
   if(stepId === 'game') loadGame();
   if(stepId === 'bonus') $('bonus-amount').textContent = fmtKz(state.amount);
   if(stepId === 'almost') {
-    $('btn-final-saque').textContent = '💰 LIBERAR ' + fmtKz(state.amount) + ' AGORA';
+  $('btn-final-saque').textContent = '💰 LIBERAR ' + fmtKz(state.amount) + ' AGORA';
 
-    startToastNotifications();
+  loadVturbPlayer();
+
+  startToastNotifications();
+}
   }
   if(stepId === 'error') updateErrorScreen();
   if(stepId === 'security') updateSecurityScreen();
