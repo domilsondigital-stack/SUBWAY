@@ -1332,20 +1332,53 @@ function init(){
   });
 }
 
-document.addEventListener('DOMContentLoaded',function(){
+function iniciarPagina() {
 
-  // BOTÃO COMEÇAR A FATURAR
+  // Inicializar o botão principal
   var btnStart = document.getElementById('btn-start');
 
   if (btnStart) {
-    btnStart.addEventListener('click', function(e) {
+    btnStart.onclick = function(e) {
       e.preventDefault();
-      goTo('register');
 
-      setTimeout(function() {
-        loadGame();
-      }, 600);
+      var etapa = document.getElementById('step-register');
+
+      if (etapa) {
+        document.querySelectorAll('.step').forEach(function(el) {
+          el.classList.remove('active');
+        });
+
+        etapa.classList.add('active');
+        window.scrollTo(0, 0);
+      }
+    };
+  }
+
+  // Inicializar o restante sistema apenas uma vez
+  init();
+
+  var gameIfr = $('game-iframe');
+
+  if (gameIfr) {
+    gameIfr.addEventListener('load', function() {
+      var spinner = $('game-loading-screen');
+
+      if (spinner) {
+        spinner.style.opacity = '0';
+
+        setTimeout(function() {
+          spinner.style.display = 'none';
+        }, 400);
+      }
     });
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', iniciarPagina);
+} else {
+  iniciarPagina();
+}
   }
 
   
