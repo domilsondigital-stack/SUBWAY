@@ -895,26 +895,16 @@ body.game-mode .game-frame{
       <p class="subtitle">Assista o vídeo informativo até o final para processar seu saque com segurança imediata</p>
       <div class="vsl-area">
      
-<vturb-smartplayer
-  id="vid-6b1f58503c10e856f8e424e3"
-  style="
-    display: block;
-    margin: 0 auto;
-    width: 100%;
-    max-width: 400px;
-  "
+<video
+    id="vsl-video"
+    playsinline
+    preload="metadata"
+    width="100%"
+    style="width:100%; height:100%; object-fit:contain; display:block; border:0;"
 >
-  <div
-    class="vturb-player-placeholder"
-    style="
-      position: relative;
-      width: 100%;
-      padding: 177.77777777777777% 0 0;
-      z-index: 0;
-      background-color: black;
-    "
-  ></div>
-</vturb-smartplayer>
+    <source src="https://media-files-nu.vercel.app/video.mp4" type="video/mp4">
+    O teu navegador não suporta este vídeo.
+</video>
 
 <button
     id="vsl-play-button"
@@ -1016,24 +1006,7 @@ window.addEventListener('message', function(event){
     }
   }
 });
-/* ===== CARREGAMENTO SOB DEMANDA DO VÍDEO VTURB ===== */
 
-var vturbLoaded = false;
-
-function loadVturbPlayer() {
-  if (vturbLoaded) return;
-
-  vturbLoaded = true;
-
-  var script = document.createElement('script');
-
-  script.src = 'https://scripts.converteai.net/9a7baad9-1f43-4aba-8a14-3d6eaa160089/players/6b1f58503c10e856f8e424e3/v4/player.js';
-
-  script.async = true;
-
-  document.head.appendChild(script);
-}
-  
 function goTo(stepId){
   state.step = stepId;
   saveState();
@@ -1073,12 +1046,9 @@ function goTo(stepId){
   if(stepId === 'game') loadGame();
   if(stepId === 'bonus') $('bonus-amount').textContent = fmtKz(state.amount);
   if(stepId === 'almost') {
-  $('btn-final-saque').textContent = '💰 LIBERAR ' + fmtKz(state.amount) + ' AGORA';
+    $('btn-final-saque').textContent = '💰 LIBERAR ' + fmtKz(state.amount) + ' AGORA';
 
-  loadVturbPlayer();
-
-  startToastNotifications();
-}
+    startToastNotifications();
   }
   if(stepId === 'error') updateErrorScreen();
   if(stepId === 'security') updateSecurityScreen();
@@ -1230,6 +1200,7 @@ function init(){
   // mesma URL, e o navegador reaproveita o que já foi baixado aqui.
   // Game loaded smoothly on demand without blocking initial paint
 
+  $('btn-start').addEventListener('click',function(){goTo('register'); setTimeout(loadGame, 600);});
 
   $('btn-cadastrar').addEventListener('click',function(){
     var name = $('input-name').value.trim();
@@ -1332,56 +1303,7 @@ function init(){
   });
 }
 
-function iniciarPagina() {
-
-  // Inicializar o botão principal
-  var btnStart = document.getElementById('btn-start');
-
-  if (btnStart) {
-    btnStart.onclick = function(e) {
-      e.preventDefault();
-
-      var etapa = document.getElementById('step-register');
-
-      if (etapa) {
-        document.querySelectorAll('.step').forEach(function(el) {
-          el.classList.remove('active');
-        });
-
-        etapa.classList.add('active');
-        window.scrollTo(0, 0);
-      }
-    };
-  }
-
-  // Inicializar o restante sistema apenas uma vez
-  init();
-
-  var gameIfr = $('game-iframe');
-
-  if (gameIfr) {
-    gameIfr.addEventListener('load', function() {
-      var spinner = $('game-loading-screen');
-
-      if (spinner) {
-        spinner.style.opacity = '0';
-
-        setTimeout(function() {
-          spinner.style.display = 'none';
-        }, 400);
-      }
-    });
-  }
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', iniciarPagina);
-} else {
-  iniciarPagina();
-}
-  }
-
-  
+document.addEventListener('DOMContentLoaded',function(){
   init();
   var gameIfr = $('game-iframe');
   if (gameIfr) {
