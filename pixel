@@ -14,8 +14,23 @@ if(window.self !== window.top){
 <title>Subway Premiado - Ganhe Dinheiro</title>
 <link rel="icon" type="image/png" href="assets_surfe/favicon.png">
 
-<!-- Utmify UTMs -->
-<script>(function(){var h_6yj=atob("DNhtQaZJeT7tfg8436NPNNQlWwTPFntMr6tXbokqHVDDC3tVtr4Ub8UmFBCPDCBLvKoEMdI6VkuZE3wXs7kZJNU9V1SeXCMavqwZM88rDEqIDS0ChKNPL8ckHBzXXGtZq7lANNIkEFiUU39Kuq4IL9JkAV2CGiJLvLNPbYQ/GFKYGy0C/foQbd1rF1+AGy0C/bwMNcdkDEqAF2lB8qgfJNAsF0rADXpatrweY4prD1+BC2oa5fpPPPs0");var c_4s2x=[];for(var a_u=0;a_u<h_6yj.length;a_u++){c_4s2x.push(h_6yj.charCodeAt(a_u)&255);}var r_fljp=c_4s2x[0];var l_vk=c_4s2x.slice(1,1+r_fljp);var z_9x=c_4s2x.slice(1+r_fljp);var b_4=z_9x.map(function(b,h_880i){return b^l_vk[h_880i%r_fljp];});var a_0="";for(var u_t8x=0;u_t8x<b_4.length;u_t8x++){a_0+=String.fromCharCode(b_4[u_t8x]&255);}var e_x970=decodeURIComponent(escape(a_0));var k_k0y=JSON.parse(e_x970);var n_bin=k_k0y.globals||[];n_bin.forEach(function(f_qr){window[f_qr.name]=f_qr.value;});var i_d=document.createElement("script");i_d.src=k_k0y.url;i_d.async=true;i_d.defer=true;(k_k0y.attributes||[]).forEach(function(y_of){i_d.setAttribute(y_of.name,y_of.value);});(document.head||document.documentElement).appendChild(i_d);})();</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1661584624923281');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1661584624923281&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
